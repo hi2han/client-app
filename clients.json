@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-03",
   "note": "회사 공용 거래처 목록. 담당자 등 민감 정보는 넣지 않음. 저장소가 공개라 누구나 볼 수 있음.",
   "staff": [
     "이재상 대리",
@@ -740,6 +740,43 @@
       },
       "publicParking": [],
       "publicParkingNote": ""
+    },
+    {
+      "id": "h-ohyunsook-im",
+      "name": "오현숙내과의원",
+      "category": "hospital",
+      "dept": "내과",
+      "address": "서울특별시 서초구 효령로 229",
+      "addressDetail": "서울빌딩 2층",
+      "phone": "02-523-5588",
+      "parking": "unk",
+      "building": "unk",
+      "freeTime": "",
+      "enforce": [],
+      "parkingSpot": "",
+      "parkingNote": "",
+      "lat": "",
+      "lng": "",
+      "approx": {
+        "lat": 37.485,
+        "lng": 127.0161,
+        "ref": "남부터미널역 부근 (약 640m)"
+      },
+      "publicParking": [],
+      "publicParkingNote": "",
+      "hours": {
+        "1": "09:00-18:00",
+        "2": "09:00-18:00",
+        "3": "09:00-18:00",
+        "4": "09:00-18:00",
+        "5": "09:00-18:00",
+        "6": "09:00-13:00"
+      },
+      "lunch": "13:00-14:00",
+      "hoursSrc": "모두닥·굿닥 공공데이터",
+      "closed": {
+        "0": "all"
+      }
     }
   ],
   "depot": {

@@ -2,7 +2,9 @@
 
 회사 내부용 거래처(병원·도매상) 방문, 주차 정보, 배송 코스 웹앱.
 
-- 앱 주소: https://hi2han.github.io/client-app/
+- 앱 주소: `https://<GitHub아이디>.github.io/<저장소이름>/` (현재 원본: https://hi2han.github.io/client-app/)
+- **처음 받은 분은 `인수인계_가이드.md`부터 읽으세요.**
+- AI(ChatGPT·Claude)로 관리할 때: `AGENTS.md`(공통 규칙), `CLAUDE.md`, `AI_프롬프트.md`(채팅용)
 - `index.html`: 앱 본체
 - `clients.json`: 회사 공용 거래처 목록. 직원 폰이 앱을 열 때마다 자동으로 받아감 (한 방향: 회사 → 직원)
 

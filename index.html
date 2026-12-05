@@ -546,7 +546,15 @@
   }
 
   // ---------- 설정 · 관리자(GitHub) ----------
-  const GH = {owner:"hi2han", repo:"client-app", path:"clients.json", branch:"main"};
+  // 저장소 위치는 접속한 주소에서 자동으로 읽음 (예: 아이디.github.io/저장소이름/ → owner=아이디, repo=저장소이름)
+  // → 다른 GitHub 계정으로 옮겨도 코드 수정 없이 동작. 직접 도메인을 쓰면 아래 FALLBACK 값을 바꾸세요.
+  const GH_FALLBACK = {owner:"hi2han", repo:"client-app"};
+  const GH = (()=>{
+    const h = location.hostname||"", m = h.match(/^([^.]+)\.github\.io$/i);
+    const seg = (location.pathname||"/").split("/").filter(Boolean)[0];
+    const repo = m ? (seg && !/\.html?$/i.test(seg) ? seg : h.toLowerCase()) : GH_FALLBACK.repo;
+    return {owner: m ? m[1] : GH_FALLBACK.owner, repo, path:"clients.json", branch:"main"};
+  })();
   const LSET = "clientParkApp.settings.v1";
   let settings = Object.assign({me:"", token:"", hidden:[], memos:[]}, lsGet(LSET, {}));
   if(!Array.isArray(settings.hidden)) settings.hidden=[];
@@ -1481,7 +1489,7 @@
       <div class="note" style="margin-top:8px;line-height:1.7"><b>키 만드는 법 (PC 추천, 1번만)</b><br>
         1. <a class="tel" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a> 열기<br>
         2. 이름 아무거나 · 만료일 선택(최대 1년)<br>
-        3. Repository access → <b>Only select repositories</b> → <b>client-app</b><br>
+        3. Repository access → <b>Only select repositories</b> → <b>${esc(GH.repo)}</b><br>
         4. Permissions → Repository permissions → <b>Contents: Read and write</b><br>
         5. Generate token → 나온 키(github_pat_…)를 복사해서 아래에 붙여넣기</div>
       <label class="f">관리자 키</label>
@@ -2283,7 +2291,7 @@
   go(course.stops.some(s=>!s.done) ? "course" : "clients");
 
   // ---------- 새 버전 자동 반영 (폰에 예전 화면이 남아 있으면 최신으로 새로고침) ----------
-  const APP_VER = "2026-11-25.2";
+  const APP_VER = "2026-12-05.1";
   async function checkVersion(){
     try{
       const r = await fetch("version.txt?t="+Date.now(), {cache:"no-store"});
